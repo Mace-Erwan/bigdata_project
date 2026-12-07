@@ -35,8 +35,8 @@ spec:
               cat MANIFEST.csv
               echo "total bytes: $(cat results.csv races.csv drivers.csv constructors.csv status.csv circuits.csv qualifying.csv pit_stops.csv | wc -c)"
           resources:
-            requests: {cpu: 50m, memory: 64Mi}
-            limits: {memory: 128Mi}
+            requests: {cpu: 50m, memory: 16Mi}
+            limits: {cpu: 200m, memory: 128Mi}
           volumeMounts:
             - {name: data, mountPath: /data}
       containers:
@@ -52,8 +52,8 @@ spec:
             - configMapRef: {name: s3-config}
             - secretRef: {name: s3-credentials}
           resources:
-            requests: {cpu: 100m, memory: 128Mi}
-            limits: {memory: 256Mi}
+            requests: {cpu: 50m, memory: 16Mi}
+            limits: {cpu: 200m, memory: 256Mi}
           volumeMounts:
             - {name: data, mountPath: /data, readOnly: true}
       volumes:
