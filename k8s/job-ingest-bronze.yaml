@@ -1,0 +1,61 @@
+# Bronze ingestion Job (same pattern as the end of the S3 lab).
+# - init container: downloads the 8 raw CSV files from the source and writes MANIFEST.csv
+#   (size + SHA-256 + download date) into a shared emptyDir volume
+# - main container: official AWS CLI image, uploads the files untouched to s3://<bucket>/bronze/f1/
+# The endpoint and bucket come from the ConfigMap `s3-config`, the temporary credentials from
+# the Secret `s3-credentials` (created by src/00_ingest.sh, deleted after the run).
+# A ConfigMap is limited to 1 MiB and results.csv is 1.6 MB: the files are therefore downloaded
+# by the Job itself from the source, which is also what a real ingestion does.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: f1-ingest-bronze
+  labels:
+    app.kubernetes.io/part-of: bigdata-project
+spec:
+  backoffLimit: 2
+  ttlSecondsAfterFinished: 3600
+  template:
+    spec:
+      restartPolicy: Never
+      initContainers:
+        - name: download
+          image: curlimages/curl:8.11.1
+          command: ["sh", "-c"]
+          args:
+            - |
+              set -e
+              SRC=https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2021/2021-09-07
+              cd /data
+              echo "file,bytes,sha256,downloaded_at,source" > MANIFEST.csv
+              for t in results races drivers constructors status circuits qualifying pit_stops; do
+                curl -sSfL --retry 3 -o "$t.csv" "$SRC/$t.csv"
+                echo "$t.csv,$(wc -c < $t.csv | tr -d ' '),$(sha256sum $t.csv | cut -d' ' -f1),$(date -u +%Y-%m-%dT%H:%M:%SZ),$SRC/$t.csv" >> MANIFEST.csv
+              done
+              cat MANIFEST.csv
+              echo "total bytes: $(cat results.csv races.csv drivers.csv constructors.csv status.csv circuits.csv qualifying.csv pit_stops.csv | wc -c)"
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {memory: 128Mi}
+          volumeMounts:
+            - {name: data, mountPath: /data}
+      containers:
+        - name: upload
+          image: amazon/aws-cli:latest
+          command: ["sh", "-c"]
+          args:
+            - |
+              set -e
+              aws s3 cp /data/ "s3://$LAB_BUCKET_NAME/bronze/f1/" --recursive --exclude "*" --include "*.csv"
+              aws s3 ls "s3://$LAB_BUCKET_NAME/bronze/f1/"
+          envFrom:
+            - configMapRef: {name: s3-config}
+            - secretRef: {name: s3-credentials}
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {memory: 256Mi}
+          volumeMounts:
+            - {name: data, mountPath: /data, readOnly: true}
+      volumes:
+        - name: data
+          emptyDir: {}
