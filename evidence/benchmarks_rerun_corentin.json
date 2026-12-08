@@ -1,0 +1,21 @@
+{
+  "A_storage_bytes_results": {
+    "bronze_csv": 1598738,
+    "silver_parquet": 436415
+  },
+  "B_read_seconds_median": {
+    "bronze_csv": 1.541,
+    "silver_parquet": 1.04
+  },
+  "C_decade_query_seconds_median": {
+    "200_partitions": 4.695,
+    "8_partitions": 1.666
+  },
+  "D_session": {
+    "spark_version": "4.1.1",
+    "master": "local[*]",
+    "default_parallelism": 2,
+    "results_csv_partitions": 1,
+    "results_parquet_partitions": 1
+  }
+}
