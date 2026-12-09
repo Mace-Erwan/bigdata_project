@@ -1,0 +1,166 @@
+{
+  "ai": {
+    "enabled": false,
+    "providers": [],
+    "selectedModel": ""
+  },
+  "certificates": {
+    "cacerts": "",
+    "pathToCaBundle": "/usr/local/share/ca-certificates/"
+  },
+  "discovery": {
+    "chromadb": true,
+    "hive": true,
+    "metaflow": true,
+    "milvus": true,
+    "mlflow": true,
+    "postgresql": true
+  },
+  "extraEnvVars": [],
+  "git": {
+    "branch": "",
+    "cache": "0",
+    "email": "<redacted>",
+    "enabled": true,
+    "name": "e-mace-ece",
+    "repository": "",
+    "token": "<redacted>"
+  },
+  "global": {
+    "suspend": false
+  },
+  "ingress": {
+    "certManagerClusterIssuer": "",
+    "enabled": true,
+    "hostname": "user-e-mace-ece-711834-0.lab.adm.adaltas.cloud",
+    "ingressClassName": "nginx",
+    "useCertManager": false,
+    "userHostname": "user-e-mace-ece-711834-user.lab.adm.adaltas.cloud"
+  },
+  "init": {
+    "personalInit": "",
+    "personalInitArgs": "",
+    "regionInit": ""
+  },
+  "kubernetes": {
+    "enabled": true,
+    "role": "admin"
+  },
+  "message": {
+    "en": "",
+    "fr": ""
+  },
+  "networking": {
+    "user": {
+      "enabled": false,
+      "port": 5000,
+      "ports": []
+    }
+  },
+  "nodeSelector": {},
+  "openshiftSCC": {
+    "enabled": false,
+    "scc": "anyuid"
+  },
+  "persistence": {
+    "enabled": true,
+    "size": "10Gi"
+  },
+  "proxy": {
+    "enabled": false,
+    "httpProxy": "",
+    "httpsProxy": "",
+    "noProxy": ""
+  },
+  "repository": {
+    "condaRepository": "",
+    "pipRepository": ""
+  },
+  "resources": {
+    "limits": {
+      "cpu": "2000m",
+      "memory": "2000Mi"
+    },
+    "requests": {
+      "cpu": "200m",
+      "memory": "400Mi"
+    }
+  },
+  "route": {
+    "enabled": false,
+    "hostname": "user-e-mace-ece-711834-0.lab.adm.adaltas.cloud",
+    "userHostname": "user-e-mace-ece-711834-user.lab.adm.adaltas.cloud"
+  },
+  "runtimeClassName": "",
+  "s3": {
+    "accessKeyId": "<redacted>",
+    "defaultRegion": "us-east-1",
+    "enabled": true,
+    "endpoint": "s3.seaweedfs.adm.adaltas.cloud",
+    "pathStyleAccess": true,
+    "secretAccessKey": "<redacted>",
+    "sessionToken": "<redacted>",
+    "workingDirectoryPath": ""
+  },
+  "security": {
+    "networkPolicy": {
+      "enabled": false,
+      "from": []
+    },
+    "password": "<redacted>"
+  },
+  "service": {
+    "image": {
+      "custom": {
+        "enabled": false,
+        "version": "inseefrlab/onyxia-vscode-pyspark:py3.13.15-spark4.1.1"
+      },
+      "pullPolicy": "IfNotPresent",
+      "version": "inseefrlab/onyxia-vscode-pyspark:py3.14.7-spark4.3.0"
+    }
+  },
+  "spark": {
+    "default": true,
+    "disabledCertChecking": false,
+    "hostname": "user-e-mace-ece-711834-spark.lab.adm.adaltas.cloud",
+    "ui": true,
+    "userConfig": {
+      "spark.driver.memory": "2g",
+      "spark.dynamicAllocation.enabled": "true",
+      "spark.dynamicAllocation.executorAllocationRatio": "1",
+      "spark.dynamicAllocation.initialExecutors": "1",
+      "spark.dynamicAllocation.maxExecutors": "10",
+      "spark.dynamicAllocation.minExecutors": "1",
+      "spark.dynamicAllocation.shuffleTracking.enabled": "true",
+      "spark.executor.memory": "2g",
+      "spark.hadoop.fs.s3a.bucket.all.committer.magic.enabled": "true"
+    }
+  },
+  "startupProbe": {
+    "failureThreshold": 60,
+    "initialDelaySeconds": 10,
+    "periodSeconds": 10,
+    "successThreshold": 1,
+    "timeoutSeconds": 2
+  },
+  "tolerations": [],
+  "userPreferences": {
+    "aiAssistant": {
+      "apiBase": "",
+      "apiKey": "<redacted>",
+      "enabled": false,
+      "model": "",
+      "provider": ""
+    },
+    "darkMode": false,
+    "language": "fr"
+  },
+  "vault": {
+    "directory": "user-e-mace-ece",
+    "enabled": true,
+    "mount": "onyxia-kv",
+    "secret": "<redacted>",
+    "token": "<redacted>",
+    "url": "https://vault.adm.adaltas.cloud"
+  }
+}
