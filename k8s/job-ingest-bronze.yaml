@@ -6,6 +6,8 @@
 # the Secret `s3-credentials` (created by src/00_ingest.sh, deleted after the run).
 # A ConfigMap is limited to 1 MiB and results.csv is 1.6 MB: the files are therefore downloaded
 # by the Job itself from the source, which is also what a real ingestion does.
+# Resources: the onyxia-quota ResourceQuota requires limits.cpu on every container, and the
+# vscode-pyspark service + Polaris + Trino leave only ~16Mi of requests.memory free in the namespace.
 apiVersion: batch/v1
 kind: Job
 metadata:

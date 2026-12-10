@@ -15,6 +15,7 @@ All the scripts also print a header with the date, time and namespace.
 | `07_s3_silver_gold.png` | Content of `silver/f1/` and `gold/f1/` in the bucket |
 | `08a_verify_log.png`, `08b_verify_log.png` | Output of `bash src/03_verify.sh`, ending with `ALL CHECKS PASSED` |
 | `09_benchmark_log.png` | Output of `04_benchmark.py` |
+| `10_run_all.png` | Full rerun from a fresh clone of the repository with `bash src/run_all.sh` |
 | `benchmarks.json` | Raw measurements written by step 4 |
 | `11a_rerun_corentin_verify.png`, `11b_rerun_corentin_benchmark.png` | Full rerun from a fresh clone in a second namespace (`user-c-affile-ece`, Spark 4.1.1): `ALL CHECKS PASSED` and benchmark |
 | `benchmarks_rerun_corentin.json` | Raw measurements of the rerun (Parquet size includes the 11.8 KB `_SUCCESS` file) |
