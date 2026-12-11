@@ -12,8 +12,8 @@ All the scripts also print a header with the date, time and namespace.
 | `04a_silver_log.png`, `04b_silver_log.png` | Output of `01_bronze_to_silver.py`: quality issues with row counts, silver tables written |
 | `05a_spark_ui_silver.png`, `05b_spark_ui_gold.png` | Spark UI (Jobs tab) of the silver and gold applications |
 | `06_gold_log.png` | Output of `02_silver_to_gold.py`: star schema check + answer table |
-| `07_s3_silver_gold.png` | Content of `silver/f1/` and `gold/f1/` in the bucket |
-| `08a_verify_log.png`, `08b_verify_log.png` | Output of `bash src/03_verify.sh`, ending with `ALL CHECKS PASSED` |
+| `07_s3_silver_gold.png` | Recursive listing of `bronze/f1/`, `silver/f1/` and `gold/f1/` in the bucket: every file with its size and date |
+| `08a_verify_log.png`, `08b_verify_log.png` | Output of `bash src/03_verify.sh` (log of the `run_all.sh` rerun of 2026-12-10), ending with `ALL CHECKS PASSED` |
 | `09_benchmark_log.png` | Output of `04_benchmark.py` |
 | `10_run_all.png` | Full rerun from a fresh clone of the repository with `bash src/run_all.sh` |
 | `benchmarks.json` | Raw measurements written by step 4 |
