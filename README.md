@@ -34,7 +34,7 @@ Steps, each runnable alone (Spark ones with `spark-submit --driver-memory 512m`)
 Extra: `src/05_extra_checks.sh` (grid vs qualifying) · `src/06_extra_benchmark.py` (→ `evidence/benchmarks_extra.json`).
 
 **Restart:** each step reads only the previous layer and overwrites its output, so rerun the failed step
-(`00_ingest.sh` first deletes the old Job). On `ExpiredToken` or a DuckDB 403, rerun the Data Storage script and the `eval` line, recreate the DuckDB S3 secret (`s3_onyxia_connection`, or the one in `~/.duckdbrc`); on an S3A
+(`00_ingest.sh` first deletes the old Job). On `ExpiredToken` or a DuckDB 403, rerun the Data Storage script and the `eval` line, recreate the DuckDB S3 secret (`s3_onyxia_connection` or `~/.duckdbrc`); on an S3A
 `NullPointerException`, abort the multipart uploads left by a killed run (`aws s3api`).
 
 **Evidence:** [`evidence/`](evidence/) · **Manifests:** [`k8s/`](k8s/) · **How we worked:** equal shares; commits pushed after the runs.
