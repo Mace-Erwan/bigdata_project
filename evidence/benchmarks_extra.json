@@ -1,0 +1,101 @@
+{
+  "A_decade_query_seconds_200_vs_8": {
+    "200_partitions": {
+      "min": 3.504,
+      "median": 4.559,
+      "max": 5.629,
+      "runs": 7
+    },
+    "8_partitions": {
+      "min": 1.364,
+      "median": 1.413,
+      "max": 1.578,
+      "runs": 7
+    }
+  },
+  "B_spark_pole_query_on_csv": {
+    "races": 1048,
+    "pole_wins": 441,
+    "seconds": {
+      "min": 1.36,
+      "median": 1.624,
+      "max": 1.852,
+      "runs": 3
+    }
+  },
+  "C_star_vs_wide": {
+    "star_bytes": 375068,
+    "wide_bytes": 525840,
+    "star_query_seconds": {
+      "min": 1.172,
+      "median": 1.308,
+      "max": 1.49,
+      "runs": 5
+    },
+    "wide_query_seconds": {
+      "min": 0.667,
+      "median": 0.742,
+      "max": 0.868,
+      "runs": 5
+    },
+    "wide_columns": 34
+  },
+  "D_scale": {
+    "x1": {
+      "rows": 25220,
+      "parquet_bytes": 425155,
+      "write_seconds": 1.882,
+      "decade_query_seconds": {
+        "min": 0.602,
+        "median": 0.609,
+        "max": 0.929,
+        "runs": 3
+      },
+      "one_quality_count_seconds": {
+        "min": 0.268,
+        "median": 0.276,
+        "max": 0.295,
+        "runs": 3
+      }
+    },
+    "x10": {
+      "rows": 252200,
+      "parquet_bytes": 1977565,
+      "write_seconds": 2.433,
+      "decade_query_seconds": {
+        "min": 0.582,
+        "median": 0.636,
+        "max": 0.8,
+        "runs": 3
+      },
+      "one_quality_count_seconds": {
+        "min": 0.24,
+        "median": 0.344,
+        "max": 0.403,
+        "runs": 3
+      }
+    },
+    "x100": {
+      "rows": 2522000,
+      "parquet_bytes": 15484375,
+      "write_seconds": 8.396,
+      "decade_query_seconds": {
+        "min": 0.779,
+        "median": 0.91,
+        "max": 1.018,
+        "runs": 3
+      },
+      "one_quality_count_seconds": {
+        "min": 0.361,
+        "median": 0.653,
+        "max": 0.698,
+        "runs": 3
+      }
+    }
+  },
+  "E_session": {
+    "spark_version": "4.1.1",
+    "master": "local[*]",
+    "default_parallelism": 2
+  }
+}
